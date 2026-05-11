@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>书签管理器 - 全页面视图</title>
+  <link rel="stylesheet" href="fullpage.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>📚 书签管理器</h1>
+        <p class="subtitle">全页面视图</p>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="globalSearch" placeholder="搜索所有书签...">
+        <button id="clearGlobalSearch" class="clear-btn" style="display: none;">×</button>
+      </div>
+
+      <div class="view-switcher">
+        <button class="view-btn active" data-view="tree">
+          <span>🌲</span> 树形视图
+        </button>
+        <button class="view-btn" data-view="flat">
+          <span>📄</span> 平铺视图
+        </button>
+      </div>
+
+      <nav class="tree-nav" id="treeNav">
+        <!-- 树形结构将在这里渲染 -->
+        <div class="loading">加载中...</div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stats" id="stats">
+          共 <span id="totalBookmarks">0</span> 个书签，
+          <span id="totalFolders">0</span> 个文件夹
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <header class="content-header">
+        <div class="breadcrumb" id="mainBreadcrumb">
+          <span class="crumb-item active">全部书签</span>
+        </div>
+
+        <div class="header-actions">
+          <button id="addCurrentPage" class="btn btn-primary">
+            <span>+</span> 添加当前页面
+          </button>
+          <button id="addNewFolder" class="btn btn-secondary">
+            <span>📁</span> 新建文件夹
+          </button>
+          <button id="expandAll" class="btn btn-ghost" title="全部展开">
+            <span>📂</span>
+          </button>
+          <button id="collapseAll" class="btn btn-ghost" title="全部收起">
+            <span>🗂️</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <!-- 快速操作栏 -->
+        <div class="quick-actions" id="quickActions" style="display: none;">
+          <span class="selected-count">已选择 <strong id="selectedCount">0</strong> 项</span>
+          <button class="btn btn-danger btn-sm" id="batchDelete">批量删除</button>
+          <button class="btn btn-secondary btn-sm" id="batchMove">移动到...</button>
+          <button class="btn btn-ghost btn-sm" id="clearSelection">取消选择</button>
+        </div>
+
+        <!-- 书签列表 -->
+        <div class="bookmarks-grid" id="bookmarksGrid">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>正在加载书签...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 编辑对话框 -->
+  <div class="modal" id="editModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">编辑书签</h3>
+        <button class="modal-close" id="closeModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="editTitle">标题</label>
+          <input type="text" id="editTitle" placeholder="书签标题">
+        </div>
+        <div class="form-group" id="urlGroup">
+          <label for="editUrl">网址</label>
+          <input type="text" id="editUrl" placeholder="https://...">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelEdit">取消</button>
+        <button class="btn btn-primary" id="saveEdit">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 确认对话框 -->
+  <div class="modal" id="confirmModal" style="display: none;">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>确认删除</h3>
+        <button class="modal-close" id="closeConfirmModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">确定要删除这个项目吗？</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelDelete">取消</button>
+        <button class="btn btn-danger" id="confirmDelete">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 移动到对话框 -->
+  <div class="modal" id="moveModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>选择目标文件夹</h3>
+        <button class="modal-close" id="closeMoveModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="folder-tree" id="folderTree">
+          <!-- 文件夹树 -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelMove">取消</button>
+        <button class="btn btn-primary" id="confirmMove">移动</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="fullpage.js"></script>
+</body>
+</html>
